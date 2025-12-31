@@ -1,0 +1,14 @@
+import type React from "react"
+import { DataProvider } from "@/lib/data-context"
+import { FollowProvider } from "@/lib/follow-context"
+import { NotificationProvider } from "@/lib/notification-context"
+
+export default function ExploreLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <DataProvider>
+      <FollowProvider>
+        <NotificationProvider>{children}</NotificationProvider>
+      </FollowProvider>
+    </DataProvider>
+  )
+}
